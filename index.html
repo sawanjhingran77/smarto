@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smarto Group | Smart &amp; Innovative Services Across India</title>
+<meta name="description" content="Smarto Group is a diversified group of services companies operating across India. Smarto means Smart and Innovative.">
+<style>
+  :root{
+    --navy:#0b1f3a;
+    --blue:#1f5eff;
+    --teal:#00c2a8;
+    --ink:#16202e;
+    --muted:#5b6778;
+    --bg:#ffffff;
+    --soft:#f4f7fb;
+    --line:#e3e9f2;
+    --radius:16px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+  a{color:inherit;text-decoration:none}
+  .container{width:min(1140px,92%);margin-inline:auto}
+  section{padding:88px 0}
+  h1,h2,h3{line-height:1.2;color:var(--navy)}
+  h2{font-size:clamp(1.7rem,3.2vw,2.4rem);margin-bottom:14px}
+  .eyebrow{display:inline-block;font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin-bottom:12px}
+  .lead{color:var(--muted);max-width:640px;font-size:1.05rem}
+
+  /* Header */
+  header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.3rem;color:var(--navy)}
+  .logo-mark{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--blue),var(--teal));display:grid;place-items:center;color:#fff;font-weight:800}
+  .logo small{font-weight:600;color:var(--muted);font-size:.75rem;display:block;letter-spacing:.12em;margin-top:-4px}
+  nav ul{display:flex;gap:28px;list-style:none;align-items:center}
+  nav a{font-weight:500;color:var(--muted);transition:color .2s}
+  nav a:hover{color:var(--blue)}
+  .btn{display:inline-block;padding:13px 26px;border-radius:999px;font-weight:600;border:2px solid transparent;transition:.2s;cursor:pointer;font-size:1rem;font-family:inherit}
+  .btn-primary{background:var(--blue);color:#fff}
+  .btn-primary:hover{background:#174ad1;transform:translateY(-2px);box-shadow:0 8px 20px rgba(31,94,255,.3)}
+  .btn-ghost{border-color:rgba(255,255,255,.5);color:#fff}
+  .btn-ghost:hover{background:rgba(255,255,255,.12)}
+  .menu-btn{display:none;background:none;border:0;font-size:1.7rem;cursor:pointer;color:var(--navy)}
+
+  /* Hero */
+  .hero{background:radial-gradient(1000px 500px at 85% -10%,rgba(0,194,168,.35),transparent 60%),linear-gradient(135deg,var(--navy) 0%,#123a73 100%);color:#fff;padding:110px 0 96px;position:relative;overflow:hidden}
+  .hero::after{content:"";position:absolute;right:-120px;bottom:-160px;width:460px;height:460px;border-radius:50%;border:60px solid rgba(255,255,255,.05)}
+  .hero h1{color:#fff;font-size:clamp(2.2rem,5.4vw,3.8rem);max-width:780px;margin-bottom:20px}
+  .hero h1 span{background:linear-gradient(90deg,#6ee7d6,#8fb4ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p{font-size:1.15rem;color:#cfdcf2;max-width:620px;margin-bottom:34px}
+  .hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+  .tags{display:flex;gap:10px;flex-wrap:wrap;margin-top:44px}
+  .tags span{padding:7px 16px;border:1px solid rgba(255,255,255,.25);border-radius:999px;font-size:.85rem;color:#dbe6fb}
+
+  /* About */
+  .about-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:center}
+  .about p{color:var(--muted);margin-bottom:16px}
+  .meaning{background:var(--soft);border:1px solid var(--line);border-radius:var(--radius);padding:34px}
+  .meaning h3{font-size:1.1rem;margin-bottom:18px;color:var(--blue);letter-spacing:.06em;text-transform:uppercase}
+  .meaning .word{font-size:2.6rem;font-weight:800;color:var(--navy)}
+  .meaning ul{list-style:none;margin-top:18px}
+  .meaning li{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+  .meaning li b{color:var(--navy);min-width:92px}
+  .meaning li span{color:var(--muted)}
+
+  /* Services */
+  .services{background:var(--soft)}
+  .section-head{margin-bottom:48px}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:30px;transition:.25s}
+  .card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(11,31,58,.1);border-color:transparent}
+  .icon{width:54px;height:54px;border-radius:14px;display:grid;place-items:center;font-size:1.6rem;background:linear-gradient(135deg,rgba(31,94,255,.12),rgba(0,194,168,.15));margin-bottom:18px}
+  .card h3{font-size:1.2rem;margin-bottom:8px}
+  .card p{color:var(--muted);font-size:.97rem}
+
+  /* Why */
+  .why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px}
+  .why-item{padding:8px 0}
+  .why-item .num{font-size:.9rem;font-weight:800;color:var(--teal);letter-spacing:.1em}
+  .why-item h3{margin:8px 0;font-size:1.15rem}
+  .why-item p{color:var(--muted);font-size:.97rem}
+
+  /* CTA band */
+  .band{background:linear-gradient(135deg,var(--blue),#0e8f9b);color:#fff;text-align:center;padding:72px 0}
+  .band h2{color:#fff}
+  .band p{color:#e3efff;margin:0 auto 28px;max-width:560px}
+  .band .btn{background:#fff;color:var(--blue)}
+  .band .btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.2)}
+
+  /* Contact */
+  .contact-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:56px}
+  .info p{color:var(--muted);margin-bottom:22px}
+  .info-row{display:flex;gap:14px;margin-bottom:18px}
+  .info-row .ic{width:44px;height:44px;border-radius:12px;background:var(--soft);display:grid;place-items:center;font-size:1.2rem;flex-shrink:0}
+  .info-row b{display:block;color:var(--navy)}
+  .info-row span{color:var(--muted);font-size:.95rem}
+  form{background:var(--soft);border:1px solid var(--line);border-radius:var(--radius);padding:32px;display:grid;gap:16px}
+  label{font-size:.85rem;font-weight:600;color:var(--navy);display:grid;gap:6px}
+  input,select,textarea{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff;color:var(--ink)}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--blue);border-color:transparent}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  #formMsg{font-size:.92rem;color:var(--teal);font-weight:600;min-height:1.2em}
+
+  /* Footer */
+  footer{background:var(--navy);color:#a9b8d1;padding:48px 0 28px}
+  .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:24px;padding-bottom:28px;border-bottom:1px solid rgba(255,255,255,.1)}
+  footer .logo{color:#fff}
+  footer .logo small{color:#a9b8d1}
+  footer ul{list-style:none;display:flex;gap:22px;flex-wrap:wrap;align-items:center}
+  footer a:hover{color:#fff}
+  .copy{padding-top:22px;font-size:.88rem;text-align:center}
+
+  @media(max-width:860px){
+    section{padding:64px 0}
+    .about-grid,.contact-grid{grid-template-columns:1fr;gap:36px}
+    .menu-btn{display:block}
+    nav ul{display:none;position:absolute;top:72px;left:0;right:0;background:#fff;flex-direction:column;padding:20px 0;gap:18px;border-bottom:1px solid var(--line)}
+    nav ul.open{display:flex}
+    .row{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <a href="#home" class="logo">
+      <div class="logo-mark">S</div>
+      <div>Smarto Group<small>SMART &bull; INNOVATIVE</small></div>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">&#9776;</button>
+    <nav>
+      <ul id="menu">
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#why">Why Smarto</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="#contact" class="btn btn-primary">Get in Touch</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <div class="container">
+      <span class="eyebrow" style="color:#6ee7d6">Serving businesses across India</span>
+      <h1>Smart solutions. <span>Innovative services.</span> One trusted group.</h1>
+      <p>Smarto Group brings together a diverse portfolio of professional services under one roof, helping Indian businesses and families get more done with less hassle.</p>
+      <div class="hero-cta">
+        <a href="#services" class="btn btn-primary">Explore Our Services</a>
+        <a href="#contact" class="btn btn-ghost">Talk to Us</a>
+      </div>
+      <div class="tags">
+        <span>Pan-India Presence</span>
+        <span>Multi-Service Group</span>
+        <span>Technology-Driven</span>
+        <span>Customer First</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="container about-grid">
+      <div>
+        <span class="eyebrow">About Us</span>
+        <h2>A group built on smart thinking</h2>
+        <p>Smarto Group is a group of service businesses operating in India. We combine practical, on-the-ground understanding of the Indian market with modern tools and fresh ideas to deliver services that are reliable, efficient and forward-looking.</p>
+        <p>Whether you are a growing startup, an established enterprise or an individual customer, our goal is the same: make things simpler, faster and better for you.</p>
+      </div>
+      <div class="meaning">
+        <h3>What does Smarto mean?</h3>
+        <div class="word">Smarto</div>
+        <ul>
+          <li><b>Smart</b><span>Thoughtful, efficient and results-oriented in everything we do.</span></li>
+          <li><b>Innovative</b><span>Always finding new and better ways to serve our customers.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="services" id="services">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">What We Do</span>
+        <h2>Our group of services</h2>
+        <p class="lead">A range of services designed to support your business and daily needs, delivered with one standard of quality.</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <div class="icon">💻</div>
+          <h3>Technology &amp; Digital</h3>
+          <p>Websites, software, apps and digital solutions that help your business grow online.</p>
+        </article>
+        <article class="card">
+          <div class="icon">📊</div>
+          <h3>Business Consulting</h3>
+          <p>Practical advice on strategy, operations and growth tailored to the Indian market.</p>
+        </article>
+        <article class="card">
+          <div class="icon">📣</div>
+          <h3>Marketing &amp; Branding</h3>
+          <p>Brand building, digital marketing and campaigns that get you noticed and remembered.</p>
+        </article>
+        <article class="card">
+          <div class="icon">🤝</div>
+          <h3>Staffing &amp; HR Support</h3>
+          <p>Talent sourcing, recruitment and HR services to build the right team for your business.</p>
+        </article>
+        <article class="card">
+          <div class="icon">🚚</div>
+          <h3>Logistics &amp; Facility Services</h3>
+          <p>Dependable support for movement of goods, maintenance and day-to-day facility needs.</p>
+        </article>
+        <article class="card">
+          <div class="icon">🧾</div>
+          <h3>Finance &amp; Compliance Support</h3>
+          <p>Assistance with registrations, documentation and compliance so you can focus on business.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="why">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Why Smarto Group</span>
+        <h2>The Smarto way of working</h2>
+        <p class="lead">Four principles guide every project, big or small.</p>
+      </div>
+      <div class="why-grid">
+        <div class="why-item"><div class="num">01</div><h3>One Group, Many Solutions</h3><p>Access multiple services through a single trusted partner instead of juggling vendors.</p></div>
+        <div class="why-item"><div class="num">02</div><h3>Innovation at the Core</h3><p>We adopt new ideas and technology to keep your business ahead of the curve.</p></div>
+        <div class="why-item"><div class="num">03</div><h3>Rooted in India</h3><p>We understand local markets, regulations and customer expectations.</p></div>
+        <div class="why-item"><div class="num">04</div><h3>Transparent &amp; Reliable</h3><p>Clear communication, honest pricing and commitments we keep.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="container">
+      <h2>Ready to work smarter?</h2>
+      <p>Tell us what you need and the Smarto team will get back to you with the right solution.</p>
+      <a href="#contact" class="btn">Start a Conversation</a>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container contact-grid">
+      <div class="info">
+        <span class="eyebrow">Contact</span>
+        <h2>Let's talk</h2>
+        <p>Have a question or a project in mind? Send us a message and we'll respond shortly.</p>
+        <div class="info-row"><div class="ic">📍</div><div><b>Address</b><span>Your office address, City, State, India</span></div></div>
+        <div class="info-row"><div class="ic">📞</div><div><b>Phone</b><span>+91 00000 00000</span></div></div>
+        <div class="info-row"><div class="ic">✉️</div><div><b>Email</b><span>info@smartogroup.in</span></div></div>
+      </div>
+      <form id="contactForm">
+        <div class="row">
+          <label>Your Name<input type="text" name="name" required placeholder="Full name"></label>
+          <label>Phone<input type="tel" name="phone" placeholder="+91"></label>
+        </div>
+        <label>Email<input type="email" name="email" required placeholder="you@example.com"></label>
+        <label>Service of Interest
+          <select name="service">
+            <option>Technology &amp; Digital</option>
+            <option>Business Consulting</option>
+            <option>Marketing &amp; Branding</option>
+            <option>Staffing &amp; HR Support</option>
+            <option>Logistics &amp; Facility Services</option>
+            <option>Finance &amp; Compliance Support</option>
+            <option>Other</option>
+          </select>
+        </label>
+        <label>Message<textarea name="message" rows="4" required placeholder="How can we help?"></textarea></label>
+        <button type="submit" class="btn btn-primary">Send Message</button>
+        <div id="formMsg" role="status"></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="foot">
+      <a href="#home" class="logo"><div class="logo-mark">S</div><div>Smarto Group<small>SMART &bull; INNOVATIVE</small></div></a>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#why">Why Smarto</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <p class="copy">&copy; <span id="year"></span> Smarto Group. All rights reserved. Operating across India.</p>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  const menu = document.getElementById('menu');
+  document.getElementById('menuBtn').addEventListener('click', () => menu.classList.toggle('open'));
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menu.classList.remove('open')));
+
+  // Opens the visitor's email app with the message pre-filled (no backend needed).
+  document.getElementById('contactForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    const f = new FormData(this);
+    const body = `Name: ${f.get('name')}\nPhone: ${f.get('phone')}\nService: ${f.get('service')}\n\n${f.get('message')}`;
+    window.location.href = `mailto:info@smartogroup.in?subject=${encodeURIComponent('Enquiry from ' + f.get('name'))}&body=${encodeURIComponent(body)}`;
+    document.getElementById('formMsg').textContent = 'Thank you! Your email app should open with your message.';
+  });
+</script>
+</body>
+</html>
