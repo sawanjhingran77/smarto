@@ -133,7 +133,7 @@
               <option value="8">Smarto LOL</option>
             </select>
             <div class="carousel-actions">
-              <button type="button" id="carouselPause" aria-label="Pause slideshow">Pause</button>
+              <button type="button" id="carouselPause" aria-label="Pause slideshow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM14 5h4v14h-4z"/></svg></button>
               <button type="button" id="carouselPrev" aria-label="Previous slide">←</button>
               <button type="button" id="carouselNext" aria-label="Next slide">→</button>
             </div>
@@ -251,7 +251,7 @@
       }
     }
     function updatePause() {
-      pauseButton.textContent = paused ? 'Play' : 'Pause';
+      pauseButton.querySelector('path').setAttribute('d', paused ? 'M8 5v14l11-7z' : 'M7 5h4v14H7zM14 5h4v14h-4z');
       pauseButton.setAttribute('aria-label', paused ? 'Play slideshow' : 'Pause slideshow');
     }
     portfolioSelect.addEventListener('change', () => { goTo(Number(portfolioSelect.value)); schedule(); });
